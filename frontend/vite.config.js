@@ -18,6 +18,16 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom', 'axios'],
+          'map-vendor': ['leaflet', 'react-leaflet'],
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

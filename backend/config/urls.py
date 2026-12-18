@@ -15,5 +15,5 @@ urlpatterns = [
     path('api/v1/', include('apps.assignments.urls')),
 ]
 
-if settings.DEBUG:
+if settings.DEBUG or settings.SERVE_MEDIA:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

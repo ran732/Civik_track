@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import api from '../api/client';
+import api, { resolveMediaUrl } from '../api/client';
 import CollapsibleSection from '../components/CollapsibleSection';
 import ComplaintMap from '../components/ComplaintMap';
 import SegmentedTabs from '../components/SegmentedTabs';
@@ -179,10 +179,15 @@ export default function ComplaintDetailPage() {
                 {reportImages.map((img) => (
                   <img
                     key={img.id}
-                    src={img.image}
+                    src={resolveMediaUrl(img.image)}
                     alt="Citizen problem submission"
                     className="complaint-thumb"
-                    onClick={() => setLightboxImage({ url: img.image, label: 'Citizen Photo' })}
+                    onClick={() =>
+                      setLightboxImage({
+                        url: resolveMediaUrl(img.image),
+                        label: 'Citizen Photo',
+                      })
+                    }
                   />
                 ))}
               </div>
@@ -202,12 +207,12 @@ export default function ComplaintDetailPage() {
                 {resolutionImages.map((img) => (
                   <div key={img.id}>
                     <img
-                      src={img.image}
+                      src={resolveMediaUrl(img.image)}
                       alt="Authority backup proof"
                       className="complaint-thumb"
                       onClick={() =>
                         setLightboxImage({
-                          url: img.image,
+                          url: resolveMediaUrl(img.image),
                           label: `Backup Proof (${img.uploaded_by_name})`,
                         })
                       }

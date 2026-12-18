@@ -1,0 +1,42 @@
+from django.urls import path
+from .views import (
+    AIPredictionReviewView,
+    AIRecommendView,
+    CategoryDetailView,
+    CategoryListCreateView,
+    ComplaintAssignView,
+    ComplaintDetailView,
+    ComplaintDuplicateCandidatesView,
+    ComplaintHistoryView,
+    ComplaintImageUploadView,
+    ComplaintListCreateView,
+    ComplaintNearbyView,
+    ComplaintReopenView,
+    ComplaintResolveView,
+    ComplaintTransitionView,
+    ComplaintVerifyView,
+    PublicSummaryView,
+)
+
+urlpatterns = [
+    path('public/summary/', PublicSummaryView.as_view(), name='public-summary'),
+    path('ai/recommend/', AIRecommendView.as_view(), name='ai-recommend'),
+    path('ai/predictions/<uuid:pk>/review/', AIPredictionReviewView.as_view(), name='ai-prediction-review'),
+    path('categories/', CategoryListCreateView.as_view(), name='category-list-create'),
+    path('categories/<uuid:pk>/', CategoryDetailView.as_view(), name='category-detail'),
+    path('complaints/', ComplaintListCreateView.as_view(), name='complaint-list-create'),
+    path('complaints/nearby/', ComplaintNearbyView.as_view(), name='complaint-nearby'),
+    path('complaints/<uuid:pk>/', ComplaintDetailView.as_view(), name='complaint-detail'),
+    path('complaints/<uuid:pk>/images/', ComplaintImageUploadView.as_view(), name='complaint-images'),
+    path('complaints/<uuid:pk>/history/', ComplaintHistoryView.as_view(), name='complaint-history'),
+    path(
+        'complaints/<uuid:pk>/duplicate-candidates/',
+        ComplaintDuplicateCandidatesView.as_view(),
+        name='complaint-duplicate-candidates',
+    ),
+    path('complaints/<uuid:pk>/transition/', ComplaintTransitionView.as_view(), name='complaint-transition'),
+    path('complaints/<uuid:pk>/assign/', ComplaintAssignView.as_view(), name='complaint-assign'),
+    path('complaints/<uuid:pk>/resolve/', ComplaintResolveView.as_view(), name='complaint-resolve'),
+    path('complaints/<uuid:pk>/verify/', ComplaintVerifyView.as_view(), name='complaint-verify'),
+    path('complaints/<uuid:pk>/reopen/', ComplaintReopenView.as_view(), name='complaint-reopen'),
+]
